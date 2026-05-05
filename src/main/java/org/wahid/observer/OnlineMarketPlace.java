@@ -1,57 +1,60 @@
 package org.wahid.observer;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class OnlineMarketPlace {
 
-    private List<Product> products;
+    private Map<EventType, List<Subscriber>> subscribers;
     private List<User> users;
-    private List<Offer> offers;
-
-
-    public OnlineMarketPlace(List<Product> products, List<User> users, List<Offer> offers) {
-        this.products = products;
-        this.users = users;
-        this.offers = offers;
-    }
+    private List<Subscribable> products;
+    private List<Subscribable> offers;
 
     public OnlineMarketPlace() {
         this.products = new ArrayList<>();
-        this.users = new ArrayList<>();
+        this.subscribers = new HashMap<>();
         this.offers = new ArrayList<>();
+        this.users = new ArrayList<>();
     }
 
-    public void addNewUser(User user){
-        if (user == null) return;
-        users.add(user);
-    }
-    public void addNewProduct(Product product){
+
+    public void addNewProduct(Subscribable product){
         if (product == null)return;
         products.add(product);
-        notifySubscribedUsers(product);
+        notifySubscribers(EventType.NEW_PRODUCT, product);
     }
 
-    public void addOffer(Offer offer){
+    public void addOffer(Subscribable offer){
         if (offer == null) return;
         offers.add(offer);
-        notifySubscribedUsers(offer);
+        notifySubscribers(EventType.NEW_OFFER,offer);
     }
 
-    private void notifySubscribedUsers(Product product) {
-        users.forEach(user -> {
-            if (user.isSubscribedToProducts()){
-                user.notifyWithNewProduct(product);
+    private void notifySubscribers(EventType eventType,Subscribable subscribable) {
+        if (eventType == null || subscribable == null) return;
+        if (subscribers == null)return;
+        subscribers.get(eventType).forEach(subscriber -> {
+            if (subscriber == null){
+                return;
             }
-        });
-    }
-    private void notifySubscribedUsers(Offer offer) {
-        users.forEach(user -> {
-            if (user.isSubscribedToOffers()){
-                user.notifyWithNewOffer(offer);
-            }
+            subscriber.notifySubscriber(subscribable);
         });
     }
 
 
+    public void subscribe(EventType eventType, Subscriber subscriber){
+        if (eventType == null || subscriber == null) return;
+        subscribers.get(eventType).add(subscriber);
+    }
+    public void unsubscribe(EventType eventType, Subscriber subscriber){
+        if (eventType == null || subscriber == null) return;
+        subscribers.get(eventType).remove(subscriber);
+    }
+
+    public void addNewUser(Subscriber user) {
+        if (user == null) return;
+        users.add((User)user);
+    }
 }

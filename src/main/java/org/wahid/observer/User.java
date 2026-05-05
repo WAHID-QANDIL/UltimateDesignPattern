@@ -1,14 +1,15 @@
 package org.wahid.observer;
 
-public class User {
-    private String name;
-    private boolean isSubscribedToOffers;
-    private boolean isSubscribedToProducts;
+import java.util.HashMap;
+import java.util.Map;
 
-    public User(String name, boolean isSubscribedToOffers, boolean isSubscribedToProducts) {
+public class User implements Subscriber{
+    private String name;
+    private final Map<EventType, Boolean> subscribtions;
+
+    public User(String name) {
         this.name = name;
-        this.isSubscribedToOffers = isSubscribedToOffers;
-        this.isSubscribedToProducts = isSubscribedToProducts;
+        this.subscribtions = new HashMap<>();
     }
 
 
@@ -16,27 +17,15 @@ public class User {
         return name;
     }
 
-    public boolean isSubscribedToOffers() {
-        return isSubscribedToOffers;
+    public boolean isSubscribedTo(EventType eventType){
+        return subscribtions.get(eventType);
     }
 
-    public boolean isSubscribedToProducts() {
-        return isSubscribedToProducts;
-    }
-
-    public void notifyWithNewProduct(Product product) {
+    @Override
+    public void notifySubscriber(Subscribable subscribable) {
         System.out.println();
         System.out.println("Notification From The MarketPlace, notifying user: "+name);
-        System.out.println("A new product was added:");
-        System.out.println(product);
-        System.out.println();
-    }
-
-    public void notifyWithNewOffer(Offer offer) {
-        System.out.println();
-        System.out.println("Notification From The MarketPlace, notifying user: "+name);
-        System.out.println("A new offer was added:");
-        System.out.println(offer);
+        System.out.println(subscribable.getNotificationMessage());
         System.out.println();
     }
 }

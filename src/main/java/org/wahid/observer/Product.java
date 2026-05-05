@@ -1,6 +1,6 @@
 package org.wahid.observer;
 
-public class Product {
+public class Product implements Subscribable {
     private String name;
     private double price;
 
@@ -23,5 +23,10 @@ public class Product {
                 "name='" + name + '\'' +
                 ", price=" + price +
                 '}';
+    }
+
+    @Override
+    public String getNotificationMessage() {
+        return toString();
     }
 }

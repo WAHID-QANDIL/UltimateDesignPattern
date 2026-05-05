@@ -15,10 +15,10 @@ public class Main {
 
 
     static void addUsers(){
-        marketPlace.addNewUser(new User("Ahmed",true,true));
-        marketPlace.addNewUser(new User("Mohammed",false,true));
-        marketPlace.addNewUser(new User("Wahid",true,false));
-        marketPlace.addNewUser(new User("John",false,false));
+        marketPlace.addNewUser(new User("Ahmed"));
+        marketPlace.addNewUser(new User("Mohammed"));
+        marketPlace.addNewUser(new User("Wahid"));
+        marketPlace.addNewUser(new User("John"));
     }
     static void addProducts(){
         marketPlace.addNewProduct(new Product("Fan",2000.0));

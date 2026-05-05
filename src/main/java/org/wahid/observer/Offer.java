@@ -1,6 +1,6 @@
 package org.wahid.observer;
 
-public class Offer {
+public class Offer implements Subscribable{
     private String message;
 
     public Offer(String message) {
@@ -11,11 +11,15 @@ public class Offer {
         return message;
     }
 
-
     @Override
     public String toString() {
         return "Offer{" +
                 "message='" + message + '\'' +
                 '}';
+    }
+
+    @Override
+    public String getNotificationMessage() {
+        return toString();
     }
 }
