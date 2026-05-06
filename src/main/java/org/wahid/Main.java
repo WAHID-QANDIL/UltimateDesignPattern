@@ -1,10 +1,7 @@
 package org.wahid;
 
-import org.wahid.observer.Offer;
-import org.wahid.observer.OnlineMarketPlace;//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-import org.wahid.observer.Product;
-import org.wahid.observer.User;
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.wahid.observer.*;
+
 public class Main {
     static OnlineMarketPlace marketPlace = new OnlineMarketPlace();
     static void main() {
@@ -15,11 +12,16 @@ public class Main {
 
 
     static void addUsers(){
+        User user = new User("Test user");
+        marketPlace.addNewUser(user);
+        marketPlace.subscribe(EventType.NEW_PRODUCT,user);
+        marketPlace.subscribe(EventType.NEW_OFFER,user);
         marketPlace.addNewUser(new User("Ahmed"));
         marketPlace.addNewUser(new User("Mohammed"));
         marketPlace.addNewUser(new User("Wahid"));
         marketPlace.addNewUser(new User("John"));
     }
+
     static void addProducts(){
         marketPlace.addNewProduct(new Product("Fan",2000.0));
         marketPlace.addNewProduct(new Product("Television",5000.0));

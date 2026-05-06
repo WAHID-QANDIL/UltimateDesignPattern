@@ -15,6 +15,9 @@ public class OnlineMarketPlace {
     public OnlineMarketPlace() {
         this.products = new ArrayList<>();
         this.subscribers = new HashMap<>();
+        this.subscribers.put(EventType.NEW_PRODUCT,new ArrayList<>());
+        this.subscribers.put(EventType.NEW_OFFER,new ArrayList<>());
+        this.subscribers.put(EventType.OPEN_POSITION,new ArrayList<>());
         this.offers = new ArrayList<>();
         this.users = new ArrayList<>();
     }
