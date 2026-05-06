@@ -8,33 +8,23 @@ import java.util.Map;
 public class OnlineMarketPlace {
 
     private Map<EventType, List<Subscriber>> subscribers;
-    private List<User> users;
-    private List<Subscribable> products;
-    private List<Subscribable> offers;
+    private List<Subscriber> subscriberList;
+    private List<Subscribable> subscribables;
 
     public OnlineMarketPlace() {
-        this.products = new ArrayList<>();
+        this.subscribables = new ArrayList<>();
         this.subscribers = new HashMap<>();
         this.subscribers.put(EventType.NEW_PRODUCT,new ArrayList<>());
         this.subscribers.put(EventType.NEW_OFFER,new ArrayList<>());
         this.subscribers.put(EventType.OPEN_POSITION,new ArrayList<>());
-        this.offers = new ArrayList<>();
-        this.users = new ArrayList<>();
+        this.subscriberList = new ArrayList<>();
     }
 
-
-    public void addNewProduct(Subscribable product){
-        if (product == null)return;
-        products.add(product);
-        notifySubscribers(EventType.NEW_PRODUCT, product);
+    public void addSubscribable(Subscribable subscribable){
+        if (subscribable == null)return;
+        subscribables.add(subscribable);
+        notifySubscribers(EventType.NEW_PRODUCT, subscribable);
     }
-
-    public void addOffer(Subscribable offer){
-        if (offer == null) return;
-        offers.add(offer);
-        notifySubscribers(EventType.NEW_OFFER,offer);
-    }
-
     private void notifySubscribers(EventType eventType,Subscribable subscribable) {
         if (eventType == null || subscribable == null) return;
         if (subscribers == null)return;
@@ -56,8 +46,8 @@ public class OnlineMarketPlace {
         subscribers.get(eventType).remove(subscriber);
     }
 
-    public void addNewUser(Subscriber user) {
-        if (user == null) return;
-        users.add((User)user);
+    public void addSubscriber(Subscriber subscriber) {
+        if (subscriber == null) return;
+        subscriberList.add(subscriber);
     }
 }

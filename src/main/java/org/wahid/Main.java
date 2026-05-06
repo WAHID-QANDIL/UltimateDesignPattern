@@ -8,17 +8,23 @@ public class Main {
         addUsers();
         addProducts();
         addOffers();
+
+
+
     }
 
 
     static void addUsers(){
         User user = new User("Test user");
-        marketPlace.addNewUser(user);
+        marketPlace.addSubscriber(user);
         marketPlace.subscribe(EventType.NEW_PRODUCT,user);
         marketPlace.subscribe(EventType.NEW_OFFER,user);
+        marketPlace.subscribe(EventType.OPEN_POSITION,user);
 
         user.didSubscribedTo(EventType.NEW_PRODUCT);
         user.didSubscribedTo(EventType.NEW_OFFER);
+
+        marketPlace.addSubscribable(new JobOpen("Android Developer"));
 
         System.out.println(user.isSubscribedTo(EventType.NEW_PRODUCT));
         System.out.println(user.isSubscribedTo(EventType.NEW_OFFER));
@@ -27,10 +33,10 @@ public class Main {
 
 
 
-        marketPlace.addNewUser(new User("Ahmed"));
-        marketPlace.addNewUser(new User("Mohammed"));
-        marketPlace.addNewUser(new User("Wahid"));
-        marketPlace.addNewUser(new User("John"));
+        marketPlace.addSubscriber(new User("Ahmed"));
+        marketPlace.addSubscriber(new User("Mohammed"));
+        marketPlace.addSubscriber(new User("Wahid"));
+        marketPlace.addSubscriber(new User("John"));
     }
 
     static void addProducts(){
