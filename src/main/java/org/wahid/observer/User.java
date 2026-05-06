@@ -10,9 +10,14 @@ public class User implements Subscriber{
     public User(String name) {
         this.name = name;
         this.subscribtions = new HashMap<>();
+        this.subscribtions.put(EventType.NEW_PRODUCT,false);
+        this.subscribtions.put(EventType.NEW_OFFER,false);
+        this.subscribtions.put(EventType.OPEN_POSITION,false);
     }
 
-
+    public void didSubscribedTo(EventType eventType){
+        subscribtions.put(eventType,true);
+    }
     public String getName() {
         return name;
     }
